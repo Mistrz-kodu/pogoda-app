@@ -55,3 +55,6 @@ Aplikacja korzysta z Open-Meteo API, które dostarcza darmowe dane pogodowe bez 
 ## Licencja
 
 Aplikacja jest darmowa do użytku osobistego i edukacyjnego.
+
+
+Deployment 2 -  Poprawa czytelności wykresów na urządzeniach mobilnych
