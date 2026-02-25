@@ -1235,28 +1235,31 @@
             const isMobile = width < 600;
             const tempFontSize = isMobile ? 13 : 11;
             const timeFontSize = isMobile ? 11 : 10;
-            const timeInterval = isMobile ? 4 : 3; // Show fewer labels on mobile
+            const timeInterval = isMobile ? 6 : 3; // Show fewer labels on mobile (every 6 hours)
+            const pointInterval = isMobile ? 2 : 1; // Show fewer points on mobile
 
             ctx.textAlign = 'center';
             points.forEach((point, i) => {
-                // Draw point
-                ctx.beginPath();
-                ctx.arc(point.x, point.y, 4, 0, Math.PI * 2);
-                ctx.fillStyle = '#4facfe';
-                ctx.fill();
-                ctx.strokeStyle = 'white';
-                ctx.lineWidth = 2;
-                ctx.stroke();
+                // Draw point (fewer on mobile)
+                if (i % pointInterval === 0) {
+                    ctx.beginPath();
+                    ctx.arc(point.x, point.y, 4, 0, Math.PI * 2);
+                    ctx.fillStyle = '#4facfe';
+                    ctx.fill();
+                    ctx.strokeStyle = 'white';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                }
 
                 // Draw temperature above point (show fewer on mobile)
-                const tempInterval = isMobile ? 3 : 2;
+                const tempInterval = isMobile ? 4 : 2;
                 if (i % tempInterval === 0 || i === 0 || i === points.length - 1) {
                     ctx.fillStyle = '#4facfe';
                     ctx.font = `bold ${tempFontSize}px Segoe UI`;
                     ctx.fillText(Math.round(point.temp) + '°', point.x, point.y - 12);
                 }
 
-                // Draw time below chart
+                // Draw time below chart (every 6h on mobile, every 3h on desktop)
                 if (i % timeInterval === 0 || i === 0 || i === points.length - 1) {
                     ctx.fillStyle = '#666';
                     ctx.font = `${timeFontSize}px Segoe UI`;
@@ -1381,30 +1384,33 @@
                 const isMobile = width < 600;
                 const tempFontSize = isMobile ? 14 : 12;
                 const timeFontSize = isMobile ? 12 : 11;
-                const timeInterval = isMobile ? 4 : 3; // Show fewer labels on mobile
+                const timeInterval = isMobile ? 6 : 3; // Show fewer labels on mobile (every 6 hours)
+                const pointInterval = isMobile ? 2 : 1; // Show fewer points on mobile
 
                 ctx.fillStyle = '#4facfe';
                 ctx.font = `bold ${tempFontSize}px Segoe UI`;
                 ctx.textAlign = 'center';
 
                 points.forEach((point, i) => {
-                    // Draw point
-                    ctx.beginPath();
-                    ctx.arc(point.x, point.y, 5, 0, Math.PI * 2);
-                    ctx.fillStyle = '#4facfe';
-                    ctx.fill();
-                    ctx.strokeStyle = 'white';
-                    ctx.lineWidth = 2;
-                    ctx.stroke();
+                    // Draw point (fewer on mobile)
+                    if (i % pointInterval === 0) {
+                        ctx.beginPath();
+                        ctx.arc(point.x, point.y, 5, 0, Math.PI * 2);
+                        ctx.fillStyle = '#4facfe';
+                        ctx.fill();
+                        ctx.strokeStyle = 'white';
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+                    }
 
                     // Draw temperature label above point (show fewer on mobile)
-                    if (!isMobile || i % 2 === 0) {
+                    if (i % (isMobile ? 3 : 2) === 0 || i === 0 || i === points.length - 1) {
                         ctx.fillStyle = '#4facfe';
                         ctx.font = `bold ${tempFontSize}px Segoe UI`;
                         ctx.fillText(Math.round(point.temp) + '°', point.x, point.y - 15);
                     }
 
-                    // Draw time label below chart
+                    // Draw time label below chart (every 6h on mobile, every 3h on desktop)
                     if (i % timeInterval === 0 || i === 0 || i === points.length - 1) {
                         ctx.fillStyle = '#666';
                         ctx.font = `${timeFontSize}px Segoe UI`;
