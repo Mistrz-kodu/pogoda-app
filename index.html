@@ -1231,6 +1231,12 @@
             ctx.stroke();
 
             // Draw points and labels
+            // Detect mobile screen
+            const isMobile = width < 600;
+            const tempFontSize = isMobile ? 13 : 11;
+            const timeFontSize = isMobile ? 11 : 10;
+            const timeInterval = isMobile ? 4 : 3; // Show fewer labels on mobile
+
             ctx.textAlign = 'center';
             points.forEach((point, i) => {
                 // Draw point
@@ -1242,17 +1248,18 @@
                 ctx.lineWidth = 2;
                 ctx.stroke();
 
-                // Draw temperature above point
-                if (i % 2 === 0) { // Show every 2nd temp to avoid crowding
+                // Draw temperature above point (show fewer on mobile)
+                const tempInterval = isMobile ? 3 : 2;
+                if (i % tempInterval === 0 || i === 0 || i === points.length - 1) {
                     ctx.fillStyle = '#4facfe';
-                    ctx.font = 'bold 11px Segoe UI';
+                    ctx.font = `bold ${tempFontSize}px Segoe UI`;
                     ctx.fillText(Math.round(point.temp) + '°', point.x, point.y - 12);
                 }
 
                 // Draw time below chart
-                if (i % 3 === 0 || i === points.length - 1) {
+                if (i % timeInterval === 0 || i === 0 || i === points.length - 1) {
                     ctx.fillStyle = '#666';
-                    ctx.font = '10px Segoe UI';
+                    ctx.font = `${timeFontSize}px Segoe UI`;
                     ctx.fillText(labels[i], point.x, height - padding + 18);
                 }
             });
@@ -1370,8 +1377,14 @@
                 ctx.stroke();
 
                 // Draw points and labels
+                // Detect mobile screen
+                const isMobile = width < 600;
+                const tempFontSize = isMobile ? 14 : 12;
+                const timeFontSize = isMobile ? 12 : 11;
+                const timeInterval = isMobile ? 4 : 3; // Show fewer labels on mobile
+
                 ctx.fillStyle = '#4facfe';
-                ctx.font = 'bold 12px Segoe UI';
+                ctx.font = `bold ${tempFontSize}px Segoe UI`;
                 ctx.textAlign = 'center';
 
                 points.forEach((point, i) => {
@@ -1384,14 +1397,17 @@
                     ctx.lineWidth = 2;
                     ctx.stroke();
 
-                    // Draw temperature label above point
-                    ctx.fillStyle = '#4facfe';
-                    ctx.fillText(Math.round(point.temp) + '°', point.x, point.y - 15);
+                    // Draw temperature label above point (show fewer on mobile)
+                    if (!isMobile || i % 2 === 0) {
+                        ctx.fillStyle = '#4facfe';
+                        ctx.font = `bold ${tempFontSize}px Segoe UI`;
+                        ctx.fillText(Math.round(point.temp) + '°', point.x, point.y - 15);
+                    }
 
-                    // Draw time label below chart (every 3rd hour to avoid crowding)
-                    if (i % 3 === 0 || i === 0) {
+                    // Draw time label below chart
+                    if (i % timeInterval === 0 || i === 0 || i === points.length - 1) {
                         ctx.fillStyle = '#666';
-                        ctx.font = '11px Segoe UI';
+                        ctx.font = `${timeFontSize}px Segoe UI`;
                         ctx.fillText(labels[i], point.x, height - padding + 20);
                     }
                 });
